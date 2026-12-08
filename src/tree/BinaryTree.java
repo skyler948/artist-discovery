@@ -2,6 +2,9 @@ package tree;
 
 import artist.Artist;
 
+import java.util.ArrayList;
+import java.util.Stack;
+
 public class BinaryTree {
 
     private Node root = null;
@@ -52,6 +55,38 @@ public class BinaryTree {
         }
 
         return nearest;
+    }
+
+    public ArrayList<Artist> toList() {
+        ArrayList<Artist> result = new ArrayList<>();
+        if (root == null) {
+            return result;
+        }
+
+        Stack<Node> stack1 = new Stack<>();
+        Stack<Node> stack2 = new Stack<>();
+
+        stack1.push(root);
+        Node currentNode;
+
+        while (!stack1.isEmpty()) {
+            currentNode = stack1.pop();
+            stack2.push(currentNode);
+
+            if (currentNode.left != null) {
+                stack1.push(currentNode.left);
+            }
+            if (currentNode.right != null) {
+                stack1.push(currentNode.right);
+            }
+        }
+
+        while (!stack2.isEmpty()) {
+            currentNode = stack2.pop();
+            result.add(currentNode.data);
+        }
+
+        return result;
     }
 
 }

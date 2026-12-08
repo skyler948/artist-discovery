@@ -7,10 +7,11 @@ import main.Main;
 import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.Queue;
+import java.util.Stack;
 
 public class MenuManager {
 
-    private static final byte MAX_MAIN_MENU_CHOICE = 3;
+    private static final byte MAX_MAIN_MENU_CHOICE = 5;
     private static final byte RANKING = 6;
 
     private static final byte
@@ -40,6 +41,12 @@ public class MenuManager {
                 rankArtist();
                 break;
             case 3:
+                searchForArtist();
+                break;
+            case 4:
+                listAllArtists();
+                break;
+            case 5:
                 exit();
                 break;
         }
@@ -50,7 +57,9 @@ public class MenuManager {
                 --- Choose an Option ---
                 1 - Discover your artist!
                 2 - See artist rankings by score
-                3 - Exit""");
+                3 - Search for artist
+                4 - List all artists (WARNING: will be very long!)
+                5 - Exit""");
     }
 
     private void displayRankingMenu() {
@@ -119,6 +128,31 @@ public class MenuManager {
 
             System.out.printf("%s - %.2f\n",
                     artist.getName(), artist.getScore());
+        }
+        System.out.println();
+    }
+
+    private void searchForArtist() {
+        System.out.print("\nEnter the artist's name: ");
+        String name = main.getScanner().nextLine();
+
+        Artist artist = main.getDatabaseManager().getArtistsByName().get(name);
+        if (artist == null) {
+            System.out.printf("\nArtist \"%s\" was not found in the database.\n", name);
+            return;
+        }
+
+        System.out.print("\nArtist Info: \n");
+        artist.displayInformation();
+        System.out.println();
+    }
+
+    private void listAllArtists() {
+        ArrayList<Artist> artists = main.getScoreManager().getArtistsFromTree();
+
+        System.out.println();
+        for (int i = 0; i < artists.size() - 1; i++) {
+            System.out.println(artists.get(i).getName());
         }
         System.out.println();
     }

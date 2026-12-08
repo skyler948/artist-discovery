@@ -5,6 +5,7 @@ import main.Main;
 
 import java.io.File;
 import java.io.FileNotFoundException;
+import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.Scanner;
 
@@ -15,11 +16,13 @@ public class DatabaseManager {
     private File databaseFile;
 
     private LinkedList<Artist> artists;
+    private HashMap<String, Artist> artistsByName;
 
     public DatabaseManager(String path, Main main) throws FileNotFoundException {
         this.main = main;
         databaseFile = new File(path);
         artists = new LinkedList<>();
+        artistsByName = new HashMap<>();
 
         if (!databaseFile.exists() || !databaseFile.isFile()) {
             throw new FileNotFoundException("Path does not point to a file.");
@@ -41,7 +44,9 @@ public class DatabaseManager {
                 data = data << Artist.QUESTION_DATA_BIT;
             }
 
-            artists.add(new Artist(name, genre, data, monthlyListeners, active, main));
+            Artist newArtist = new Artist(name, genre, data, monthlyListeners, active, main);
+            artists.add(newArtist);
+            artistsByName.put(name, newArtist);
         }
         scanner.close();
     }
@@ -49,5 +54,6 @@ public class DatabaseManager {
     public LinkedList<Artist> getArtists() {
         return artists;
     }
+    public HashMap<String, Artist> getArtistsByName() { return artistsByName; }
 
 }

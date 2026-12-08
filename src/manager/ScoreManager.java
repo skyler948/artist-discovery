@@ -54,4 +54,6 @@ public class ScoreManager {
         return score;
     }
 
+    public ArrayList<Artist> getArtistsFromTree() { return scoreTree.toList(); }
+
 }

@@ -7,6 +7,7 @@ import java.io.FileNotFoundException;
 import java.util.ArrayList;
 import java.util.Locale;
 import java.util.Scanner;
+import java.util.Stack;
 
 public class QuestionManager {
 
@@ -19,6 +20,7 @@ public class QuestionManager {
     private ArrayList<Float> questionWeights;
 
     private byte[] answers;
+    private Stack<Byte> answerStack;
 
     public QuestionManager(String questionPath) throws FileNotFoundException {
         questionFile = new File(questionPath);
@@ -53,6 +55,7 @@ public class QuestionManager {
         for (byte i = 0; i < answers.length; i++) {
             System.out.println(questions.get(i));
             answers[i] = validationLoop(scanner, i);
+            answerStack.add(answers[i]);
         }
     }
 
@@ -93,3 +96,4 @@ public class QuestionManager {
     }
 
 }
+
