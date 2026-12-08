@@ -61,8 +61,7 @@ public class Artist {
 
     @Override
     public String toString() {
-        StringBuilder builder = new StringBuilder(name);
-        builder.append(" | ");
+        StringBuilder builder = new StringBuilder();
         for (int i = 0; i < main.getQuestionManager().getQuestionCount(); i++) {
             builder.append(String.format("(q%s): ", i + 1));
             builder.append(getAnswer(i));

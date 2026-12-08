@@ -7,7 +7,6 @@ import main.Main;
 import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.Queue;
-import java.util.Stack;
 
 public class MenuManager {
 
@@ -142,7 +141,8 @@ public class MenuManager {
             return;
         }
 
-        System.out.print("\nArtist Info: \n");
+        System.out.print("\n--- Artist Info --- \n");
+        System.out.println(artist);
         artist.displayInformation();
         System.out.println();
     }

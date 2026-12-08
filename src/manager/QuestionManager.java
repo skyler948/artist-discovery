@@ -4,14 +4,12 @@ import input.Validation;
 
 import java.io.File;
 import java.io.FileNotFoundException;
-import java.util.ArrayList;
-import java.util.Locale;
-import java.util.Scanner;
-import java.util.Stack;
+import java.util.*;
 
 public class QuestionManager {
 
     public static final byte DAY_QUESTION = 0;
+    private static final byte BACK = -2;
 
     private File questionFile;
 
@@ -50,12 +48,28 @@ public class QuestionManager {
     }
 
     public void queryQuestions(Scanner scanner) {
+        answerStack = new Stack<>();
         System.out.println("Give an answer to each question.");
+        System.out.println("Type \"back\" to go back a question");
 
-        for (byte i = 0; i < answers.length; i++) {
+        while (answerStack.size() != answers.length) {
+            byte i = (byte) answerStack.size();
             System.out.println(questions.get(i));
-            answers[i] = validationLoop(scanner, i);
-            answerStack.add(answers[i]);
+
+            byte answer = validationLoop(scanner, i);
+
+            if (answer == BACK && i != 0) {
+                System.out.println("Undoing last question...");
+                answerStack.pop();
+            } else if (answer != BACK) {
+                answerStack.add(answer);
+            }
+        }
+
+        int i = answers.length - 1;
+        while (!answerStack.isEmpty()) {
+            answers[i] = answerStack.pop();
+            i--;
         }
     }
 
@@ -64,6 +78,8 @@ public class QuestionManager {
 
         do {
             String input = scanner.nextLine().toLowerCase(Locale.ROOT).trim();
+
+            if (input.equals("back")) return BACK;
 
             answer = Validation.validateInput(input, questionMaximums.get(question), question);
 
