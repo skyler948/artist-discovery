@@ -51,7 +51,7 @@ public class MenuManager {
         }
     }
 
-    private void displayMainMenu() { // TODO: What other options can we have here?
+    private void displayMainMenu() {
         System.out.println("""
                 --- Choose an Option ---
                 1 - Discover your artist!
@@ -157,6 +157,12 @@ public class MenuManager {
         System.out.println();
     }
 
+    /**
+     * Takes an ArrayList source and takes a portion of it for a Queue
+     * @param mode controls how the ArrayList is split (1 = High, 2 = Average, 3 = Low)
+     * @param source the source ArrayList to convert
+     * @return a queue of artists
+     */
     private Queue<Artist> getQueueOfArtists(byte mode, ArrayList<Artist> source) {
         int middle = source.size() / 2;
         int deviation = RANKING / 2;
@@ -170,6 +176,10 @@ public class MenuManager {
         };
     }
 
+    /**
+     * @param mode controls what String is returned (1 = High, 2 = Average, 3 = Low)
+     * @return a String based on the mode variable
+     */
     private String getRankingMode(byte mode) {
         return switch (mode) {
             case HIGH -> "Highest";

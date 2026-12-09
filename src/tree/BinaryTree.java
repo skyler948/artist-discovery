@@ -9,6 +9,10 @@ public class BinaryTree {
 
     private Node root = null;
 
+    /**
+     * Inserts a value to the binary tree
+     * @param value the artist to add to the tree
+     */
     public void insert(Artist value) {
         root = insert(root, value);
     }
@@ -28,6 +32,11 @@ public class BinaryTree {
         return node;
     }
 
+    /**
+     * Gets the nearest artist
+     * @param value the score to check against
+     * @return the nearest artist
+     */
     public Artist nearest(float value) {
         return nearestSearch(value).data;
     }
@@ -57,6 +66,9 @@ public class BinaryTree {
         return nearest;
     }
 
+    /**
+     * @return the tree as an ArrayList
+     */
     public ArrayList<Artist> toList() {
         ArrayList<Artist> result = new ArrayList<>();
         if (root == null) {

@@ -15,7 +15,13 @@ public class DatabaseManager {
 
     private File databaseFile;
 
+    /**
+     * LinkedList that holds all artist objects
+     */
     private LinkedList<Artist> artists;
+    /**
+     * HashMap that holds all artist objects keyed with their name
+     */
     private HashMap<String, Artist> artistsByName;
 
     public DatabaseManager(String path, Main main) throws FileNotFoundException {

@@ -13,15 +13,30 @@ public class QuestionManager {
 
     private File questionFile;
 
+    /**
+     * ArrayList that holds all questions read from the questions.txt file
+     */
     private ArrayList<String> questions;
+    /**
+     * ArrayList that holds all question maximums read from the questions.txt file
+     */
     private ArrayList<Byte> questionMaximums;
+    /**
+     * ArrayList that holds all question weights read from the questions.txt file
+     */
     private ArrayList<Float> questionWeights;
 
+    /**
+     * Byte array that holds the user's answers. Populated at the end of the queryQuestions function
+     */
     private byte[] answers;
+    /**
+     * Stack that holds the user's answers, acts as an undo function and is used to populate the answers array
+     */
     private Stack<Byte> answerStack;
 
-    public QuestionManager(String questionPath) throws FileNotFoundException {
-        questionFile = new File(questionPath);
+    public QuestionManager(String path) throws FileNotFoundException {
+        questionFile = new File(path);
         questions = new ArrayList<>();
         questionMaximums = new ArrayList<>();
         questionWeights = new ArrayList<>();
@@ -47,6 +62,10 @@ public class QuestionManager {
         answers = new byte[questions.size()];
     }
 
+    /**
+     * Gets answers from user
+     * @param scanner the Scanner object to take user input
+     */
     public void queryQuestions(Scanner scanner) {
         answerStack = new Stack<>();
         System.out.println("Give an answer to each question.");
@@ -73,6 +92,12 @@ public class QuestionManager {
         }
     }
 
+    /**
+     * Validates an answer for a question
+     * @param scanner the Scanner object to take user input
+     * @param question the question index
+     * @return a number between the question maximum and zero if the input is valid. Will return -1 if the input is invalid or -2 if the input is "back"
+     */
     private byte validationLoop(Scanner scanner, byte question) {
         byte answer;
 
@@ -103,10 +128,16 @@ public class QuestionManager {
         return questionWeights;
     }
 
+    /**
+     * @return the answer array
+     */
     public byte[] getAnswers() {
         return answers;
     }
 
+    /**
+     * @return the number of questions
+     */
     public int getQuestionCount() {
         return questions.size();
     }
